@@ -139,6 +139,7 @@ import DetailPanel from '@/components/DetailPanel';
 import DoubanComments from '@/components/DoubanComments';
 import DownloadEpisodeSelector from '@/components/DownloadEpisodeSelector';
 import Drawer from '@/components/Drawer';
+import EpisodeLinksButton from '@/components/EpisodeLinksButton';
 import EpisodeSelector from '@/components/EpisodeSelector';
 import LoadingStyle, {
   LoadingErrorStyle,
@@ -11948,6 +11949,14 @@ function PlayPageClient() {
                             复制链接
                           </span>
                         </button>
+
+                        {detail && detail.episodes.length > 0 && (
+                          <EpisodeLinksButton
+                            episodes={detail.episodes}
+                            titles={detail.episodes_titles}
+                            currentIndex={currentEpisodeIndex}
+                          />
+                        )}
 
                         {/* App打开 */}
                         <button
